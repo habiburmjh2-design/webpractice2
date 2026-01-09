@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  /* সব এলিমেন্টের জন্য বর্ডার-বক্স সেট করা হলো */
+  * {
+    box-sizing: border-box;
+  }
+
+  .parent {
+    width: 200px;
+    height: 150px;
+    border: 5px solid #333;
+    padding: 10px;
+    background-color: lightblue;
+    margin-bottom: 50px;
+  }
+
+  /* চাইল্ড এলিমেন্ট প্যারেন্টের চেয়ে বড় করা হয়েছে */
+  .child {
+    width: 250px; /* প্যারেন্ট মাত্র ২০০ পিক্সেল, কিন্তু এটি ২৫০! */
+    height: 80px;
+    background-color: rgba(255, 0, 0, 0.5);
+    border: 2px solid red;
+    color: white;
+    font-weight: bold;
+  }
+
+  /* উদাহরণ ১: ওভারফ্লো সহ (যা স্বাভাবিকভাবে হয়) */
+  .with-overflow {
+    /* এখানে আলাদা করে কিছু না দিলে উপচে পড়া অংশ দেখা যাবে */
+  }
+
+  /* উদাহরণ ২: ওভারফ্লো ছাড়া (সমাধান) */
+  .no-overflow {
+    overflow: hidden; /* বাড়তি অংশ কেটে ফেলবে */
+  }
+</style>
+</head>
+<body>
+
+  <h3>১. Overflow সহ (স্বাভাবিকভাবে বাইরে চলে গেছে):</h3>
+  <p>বক্সের সাইজ ঠিক আছে (border-box), কিন্তু চাইল্ড বড় হওয়ায় সীমানা ভেঙেছে।</p>
+  <div class="parent">
+    <div class="child with-overflow">আমি সীমানা পার হয়ে গেছি!</div>
+  </div>
+
+  <hr>
+
+  <h3>২. Overflow Hidden (সমাধান):</h3>
+  <p>বাড়তি অংশটুকু কেটে ফেলা হয়েছে।</p>
+  <div class="parent no-overflow">
+    <div class="child">আমার বাড়তি অংশ দেখা যাবে না।</div>
+  </div>
+
+</body>
+</html>

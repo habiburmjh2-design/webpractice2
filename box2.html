@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * {
+    box-sizing: border-box; /* মেইন বক্সের সাইজ ঠিক রাখবে */
+  }
+
+  .parent {
+    width: 300px;
+    border: 5px solid #333;
+    padding: 20px;
+    background-color: lightblue;
+  }
+
+  /* স্মার্ট সমাধান: max-width */
+  .child {
+    width: 500px;        /* সে অনেক বড় হওয়ার চেষ্টা করছে */
+    max-width: 100%;     /* কিন্তু এটি তাকে প্যারেন্টের ১০০% এর বেশি হতে দেবে না */
+    
+    background-color: red;
+    color: white;
+    padding: 10px;
+    border: 2px solid darkred;
+  }
+</style>
+</head>
+<body>
+
+  <h3>Max-width দিয়ে স্মার্ট সমাধান:</h3>
+  <p>এখানে চাইল্ডের উইডথ ৫০০ পিক্সেল বলা হলেও, সে ৩০০ পিক্সেলের প্যারেন্টের বাইরে যাবে না।</p>
+  
+  <div class="parent">
+    <div class="child">
+      আমার width: 500px বলা আছে, কিন্তু max-width: 100% থাকায় আমি সীমানা পার করছি না।
+    </div>
+  </div>
+
+</body>
+</html>
