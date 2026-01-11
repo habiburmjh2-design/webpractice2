@@ -1,2 +1,49 @@
-* {* {box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between; /* লোগো বামে, মেনু মাঝে, স্পেসার ডানে */
+    align-items: center;
+    height: 70px;          /* নেভবারের হাইট ৭০ পিক্সেল */
+    background-color: #ccc;
+    padding: 0 40px;       /* দুই পাশে ৪০ পিক্সেল গ্যাপ */
+}
+
+.nav-logo img {
+    height: 50px;          /* লোগোর হাইট ৫০ পিক্সেল */
+    width: auto;           /* হাইট অনুযায়ী প্রস্থ নিজে থেকেই সেট হবে */
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;             /* মেনুগুলোর নিজেদের মাঝখানের দূরত্ব */
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+/* মেনুকে একদম মাঝখানে রাখার জন্য এই অংশটুকু জরুরি */
+.nav-logo, .nav-spacer {
+    flex: 1;               /* লোগো এবং স্পেসার সমান জায়গা দখল করবে */
+}
+
+.nav-spacer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.nav-links {
+    flex: 2;               /* মেনু মাঝখানে বেশি জায়গা পাবে */
+    justify-content: center;
+}
